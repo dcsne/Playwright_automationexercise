@@ -15,11 +15,11 @@ class LoginPage:
         self.signup_email = page.locator('[data-qa="signup-email"]')
         self.button_signup = page.locator('[data-qa="signup-button"]')
 
-    def fill(self, name: str, email: str) -> None:
+    def fill_signup(self, name: str, email: str) -> None:
         self.signup_name.fill(name)
         self.signup_email.fill(email)
         
-    def confirm(self) -> 'SignupPage':
+    def continue_signup(self) -> 'SignupPage':
         from page.signup import SignupPage
         self.button_signup.click()
         return SignupPage(self.page)

@@ -1,7 +1,13 @@
 from random import randint
+from copy import copy
 
 def random_email():
     return 'test_' + str(randint(0,999999999)) + '@hotmail.nl'
+
+def test_person_random_email() -> dict:
+    tp = copy(TP001)
+    tp['email'] = random_email()
+
 
 TP001 = {   'name': 'Last_name',
             'gender': 'f',
@@ -31,4 +37,8 @@ TPRANDOM = {   'name': 'Last',
             'mobile': '06-4447000',
             'date_of_birth': '19901209'}
 
+def tp_random_email() -> dict:
+    tp = copy(TP001)
+    tp['email'] = random_email()
+    return tp
 

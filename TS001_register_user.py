@@ -38,8 +38,8 @@ with sync_playwright() as p:
     login_page = homepage.go_to_login_page()
     
     login_page.assert_page()
-    login_page.fill(test_customer['name'], test_customer['email'])
-    sign_up_page = login_page.confirm()
+    login_page.fill_signup(test_customer['name'], test_customer['email'])
+    sign_up_page = login_page.continue_signup()
 
     sign_up_page.assert_page()
     sign_up_page.fill(test_customer)

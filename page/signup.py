@@ -13,7 +13,6 @@ SIGNUP_PAGE_TITLE = 'Automation Exercise - Signup'
 class SignupPage:
     def __init__(self, page: Page):
         self.page = page
-        #id="id_gender1"
         self.title_mr = page.locator('#id_gender1')
         self.title_mrs = page.locator('#id_gender2')
         self.newsletter = page.locator('#newsletter')
