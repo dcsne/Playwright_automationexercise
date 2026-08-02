@@ -15,7 +15,11 @@ def assert_data_qa_element_visible(page, data_qa_label):
     assert element.is_visible()
     return element
 
-
+def convert_datetime(yyymmdd: str) -> tuple[str, str, str]:
+    """Convert a date so the selector can select the correct value"""
+    date = datetime.strptime(yyymmdd, '%Y%m%d')
+    year, month, day = date.strftime('%Y %m %d').split()
+    return (year, str(int(month)), str(int(day))) #remove leading zero's
 
 
 

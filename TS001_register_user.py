@@ -20,7 +20,7 @@
 
 from playwright.sync_api import sync_playwright
 from page.home import Homepage
-from test_data import *
+from tests.data.customers import *
 
 LANDINGPAGE = 'https://automationexercise.com/'
 HEADLESS = True

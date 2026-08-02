@@ -17,6 +17,7 @@ class Homepage:
         self.features_items = self.page.get_by_role('heading', name='Features Items')
         self.sign_up = self.page.get_by_role('link', name='Signup / Login')        
         self.delete_account = self.page.get_by_role('link', name='Delete Account')
+        self.logout = self.page.get_by_role('link', name='Logout')
         
     def locate_logged_in_as(self, name: str) -> Locator:
         logged_in_as_name = f'Logged in as {name}'
@@ -31,7 +32,11 @@ class Homepage:
         from page.delete_account import AccountDeleted
         self.delete_account.click()
         return AccountDeleted(self.page)
-
+    
+    def logout_user(self) -> 'LoginPage':         
+        from page.login import LoginPage
+        self.logout.click()
+        return LoginPage(self.page)
 
     def assert_page(self) -> None:
         assert_expected_page(self.page, LANDING_PAGE, LANDING_PAGE_TITLE)
@@ -42,8 +47,9 @@ class Homepage:
         logged_in = self.locate_logged_in_as(name)
         assert logged_in.is_visible()
 
-    def assert_delete_is_visible(self) -> None:
+    def assert_delete_logout_is_visible(self) -> None:
         assert self.delete_account.is_visible()
+        assert self.logout.is_visible()
 
 
 

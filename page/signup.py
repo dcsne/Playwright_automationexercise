@@ -1,4 +1,4 @@
-from helper import assert_expected_page
+from helper import assert_expected_page, convert_datetime
 from playwright.sync_api import Page
 from datetime import datetime
 
@@ -45,7 +45,7 @@ class SignupPage:
             self.title_mrs.check()
 
         self.password.fill(customer.get('password'))
-        year, month, day = self.convert_datetime(customer.get('date_of_birth'))
+        year, month, day = convert_datetime(customer.get('date_of_birth'))
         self.dob_day.select_option(day)
         self.dob_month.select_option(month)
         self.dob_year.select_option(year)
@@ -69,11 +69,7 @@ class SignupPage:
         assert_expected_page(self.page, SIGNUP_PAGE, SIGNUP_PAGE_TITLE)
         assert self.header_account.is_visible()
 
-    def convert_datetime(self, yyymmdd: str) -> tuple[str, str, str]:
-        """Convert a date so the selector can select the correct value"""
-        date = datetime.strptime(yyymmdd, '%Y%m%d')
-        year, month, day = date.strftime('%Y %m %d').split()
-        return (year, str(int(month)), str(int(day))) #remove leading zero's
+
 
 def main():
     from page.login import LoginPage

@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from page.signup import SignupPage
+    from page.home import Homepage
 
 LOGIN_PAGE = 'https://automationexercise.com/login'
 LOGIN_PAGE_TITLE = 'Automation Exercise - Signup / Login'
@@ -13,16 +14,31 @@ class LoginPage:
         self.page = page
         self.signup_name = page.locator('[data-qa="signup-name"]')
         self.signup_email = page.locator('[data-qa="signup-email"]')
-        self.button_signup = page.locator('[data-qa="signup-button"]')
+        self.signup_button = page.locator('[data-qa="signup-button"]')
+        self.login_email = page.locator('[data-qa="login-email"]')
+        self.login_password = page.locator('[data-qa="login-password"]')
+        self.login_button = page.locator('[data-qa="login-button"]')
+
 
     def fill_signup(self, name: str, email: str) -> None:
         self.signup_name.fill(name)
         self.signup_email.fill(email)
+
+    def fill_login(self, email: str, password: str) -> None:
+        self.login_email.fill(email)
+        self.login_password.fill(password)
         
     def continue_signup(self) -> 'SignupPage':
         from page.signup import SignupPage
-        self.button_signup.click()
+        self.signup_button.click()
         return SignupPage(self.page)
+    
+    def confirm_login(self) -> 'Homepage':
+        from page.home import Homepage
+        self.login_button.click()
+        return Homepage(self.page)
+    
+
 
     def assert_page(self) -> None:
         assert_expected_page(self.page, LOGIN_PAGE, LOGIN_PAGE_TITLE)
