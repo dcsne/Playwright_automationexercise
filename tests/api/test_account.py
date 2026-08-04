@@ -24,10 +24,26 @@ def test_verify_user(test_customer_fix):
     finally:
         api.Account(test_customer_fix).delete()
 
-def test_verify_user_invalid(test_customer_fix):
+def test_verify_user_not_found(test_customer_fix):
         response = api.Account(test_customer_fix).verify() #no user created
         assert response['responseCode'] == api.VERIFY_ACCOUNT_NOT_FOUND_CODE
         assert response['message'] == api.VERIFY_ACCOUNT_NOT_FOUND_MSG
+
+def test_verify_user_invalid(test_customer_fix):
+    try:
+        correct_email = None
+        customer = api.Account(test_customer_fix)
+        response = customer.create()
+        assert response['responseCode'] == api.CREATE_ACCOUNT_SUCCESS_RESPONSE_CODE
+        correct_email = customer.tp_customer['email']
+        customer.tp_customer['email'] = None
+        response = customer.verify()
+        assert response['responseCode'] == api.VERIFY_ACCOUNT_BAD_REQUEST_CODE
+        assert response['message'] == api.VERIFY_ACCOUNT_BAD_REQUEST_MSG
+    finally:
+        if correct_email:
+            customer.tp_customer['email'] = correct_email
+        api.Account(test_customer_fix).delete()
 
 def test_delete_account(test_customer_fix):
     customer = api.Account(test_customer_fix)

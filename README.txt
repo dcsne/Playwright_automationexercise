@@ -1,6 +1,7 @@
 Improvements:
 
 Guard agains missing testdata values. Basic solution: add default response at 'get' method. Elegant solution: create a DEFAULT_CUSTOMER that has all values. If a TP misses fields it will take the fields of the default customer (merge them **)
+Move env varibles to env file
 
 Strategy
 have an clear selection order for the locator. From robust to brittle

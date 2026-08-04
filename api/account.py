@@ -13,6 +13,8 @@ VERIFY_ACCOUNT_SUCCESS_RESPONSE_CODE = 200
 VERIFY_ACCOUNT_SUCCESS_RESPONSE_MSG = 'User exists!'
 VERIFY_ACCOUNT_NOT_FOUND_CODE = 404
 VERIFY_ACCOUNT_NOT_FOUND_MSG = 'User not found!'
+VERIFY_ACCOUNT_BAD_REQUEST_CODE = 400
+VERIFY_ACCOUNT_BAD_REQUEST_MSG = 'Bad request, email or password parameter is missing in POST request.'
 
 DELETE_ACCOUNT_URL = 'https://automationexercise.com/api/deleteAccount'
 DELETE_ACCOUNT_SUCCESS_RESPONSE_CODE = 200
@@ -24,7 +26,7 @@ class Account():
     def __init__(self, tp_customer: dict):
         self.tp_customer = copy(tp_customer)
 
-    def create(self) -> None:
+    def create(self) -> dict:
         year, month, day = convert_datetime(self.tp_customer['date_of_birth'])
         title = ''
         gender = self.tp_customer.get('gender')
@@ -56,7 +58,7 @@ class Account():
         )
         return response.json()
     
-    def verify(self):
+    def verify(self) -> dict:
         response = requests.post(VERIFY_ACCOUNT_URL,
         data={
                 'email': self.tp_customer['email'],
@@ -65,7 +67,7 @@ class Account():
         )
         return response.json()
 
-    def delete(self):
+    def delete(self) -> dict:
         response = requests.delete(DELETE_ACCOUNT_URL,
         data={
                 'email': self.tp_customer['email'],
