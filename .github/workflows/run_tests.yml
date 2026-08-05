@@ -20,5 +20,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Install Playwright's browsers
         run: playwright install --with-deps
-      - name: Run pytest
-        run: pytest
+      - name: Run pytest api set
+        run: pytest tests/api
+      - name: Run pytest ui set
+        run: pytest tests/ui
