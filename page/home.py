@@ -40,14 +40,19 @@ class Homepage:
 
     def assert_page(self) -> None:
         assert_expected_page(self.page, LANDING_PAGE, LANDING_PAGE_TITLE)
+        self.features_items.wait_for(state='visible')
+        self.sign_up.wait_for(state='visible')
         assert self.features_items.is_visible()
         assert self.sign_up.is_visible()
 
     def assert_logged_in_name_shown(self, name: str) -> None:
         logged_in = self.locate_logged_in_as(name)
+        logged_in.wait_for(state='visible')
         assert logged_in.is_visible()
 
     def assert_delete_logout_is_visible(self) -> None:
+        self.delete_account.wait_for(state='visible')
+        self.logout.wait_for(state='visible')
         assert self.delete_account.is_visible()
         assert self.logout.is_visible()
 

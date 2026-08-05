@@ -25,4 +25,5 @@ class AccountDeleted:
 
     def assert_page(self) -> None:
         assert_expected_page(self.page, ACCOUNT_DELETED, ACCOUNT_DELETED_TITLE)
+        self.account_deleted.wait_for(state='visible')
         assert self.account_deleted.is_visible()

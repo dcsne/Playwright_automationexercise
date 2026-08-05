@@ -67,6 +67,7 @@ class SignupPage:
 
     def assert_page(self) -> None:
         assert_expected_page(self.page, SIGNUP_PAGE, SIGNUP_PAGE_TITLE)
+        self.header_account.wait_for(state='visible')
         assert self.header_account.is_visible()
 
 

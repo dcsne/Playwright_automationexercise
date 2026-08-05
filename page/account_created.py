@@ -22,4 +22,5 @@ class AccountCreated:
 
     def assert_page(self) -> None:
         assert_expected_page(self.page, ACCOUNT_CREATED, ACCOUNT_CREATED_TITLE)
+        self.account_created.wait_for(state='visible')
         assert self.account_created.is_visible()
