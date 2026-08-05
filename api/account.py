@@ -74,6 +74,8 @@ class Account():
                 'password': self.tp_customer['password'],
             }
         )
+        print(response.status_code)
+        print(response.text)
         return response.json()
 
 
