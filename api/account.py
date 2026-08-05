@@ -1,5 +1,5 @@
 import requests
-from helper import convert_datetime
+from helper import convert_datetime, safe_json_parser
 from copy import copy
 
 CREATE_ACCOUNT_URL = 'https://automationexercise.com/api/createAccount'
@@ -56,7 +56,7 @@ class Account():
                 'mobile_number': self.tp_customer['mobile']
             }
         )
-        return response.json()
+        return safe_json_parser(response)
     
     def verify(self) -> dict:
         response = requests.post(VERIFY_ACCOUNT_URL,
@@ -65,7 +65,7 @@ class Account():
                 'password': self.tp_customer['password'],
             }
         )
-        return response.json()
+        return safe_json_parser(response)
 
     def delete(self) -> dict:
         response = requests.delete(DELETE_ACCOUNT_URL,
@@ -74,9 +74,8 @@ class Account():
                 'password': self.tp_customer['password'],
             }
         )
-        print(response.status_code)
-        print(response.text)
-        return response.json()
+        
+        return safe_json_parser(response)
 
 
 
