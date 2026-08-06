@@ -1,4 +1,5 @@
 import api.account as api
+from time import sleep
 
 def test_create_account(test_customer_fix):
     try:
@@ -41,6 +42,7 @@ def test_verify_user_invalid(test_customer_fix):
         assert response['responseCode'] == api.VERIFY_ACCOUNT_BAD_REQUEST_CODE
         assert response['message'] == api.VERIFY_ACCOUNT_BAD_REQUEST_MSG
     finally:
+        sleep(1)
         if correct_email:
             customer.tp_customer['email'] = correct_email
         api.Account(test_customer_fix).delete()

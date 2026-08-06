@@ -1,5 +1,5 @@
 from datetime import datetime
-from requests import request, JSONDecodeError
+from requests import request, Response, JSONDecodeError
 
 def assert_expected_page(page, url, title):
     assert page.url == url 
@@ -11,7 +11,7 @@ def convert_datetime(yyymmdd: str) -> tuple[str, str, str]:
     year, month, day = date.strftime('%Y %m %d').split()
     return (year, str(int(month)), str(int(day))) #remove leading zero's
 
-def safe_json_parser(response) -> dict: #what type notation?
+def safe_json_parser(response: Response) -> dict: 
     """In some cases an api-call hits a bot-check page. In this case no json is returned."""
     try:
         result = response.json()
