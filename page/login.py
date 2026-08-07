@@ -18,6 +18,7 @@ class LoginPage:
         self.login_email = page.locator('[data-qa="login-email"]')
         self.login_password = page.locator('[data-qa="login-password"]')
         self.login_button = page.locator('[data-qa="login-button"]')
+        self.incorrect_password_msg = page.get_by_text('Your email or password is incorrect!')
 
 
     def fill_signup(self, name: str, email: str) -> None:
@@ -37,6 +38,11 @@ class LoginPage:
         from page.home import Homepage
         self.login_button.click()
         return Homepage(self.page)
+
+    def assert_incorrect_password_msg(self) -> None:
+        self.incorrect_password_msg.wait_for(state='visible')
+        assert self.incorrect_password_msg.is_visible()
+
     
 
 
