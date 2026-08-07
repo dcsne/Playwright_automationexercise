@@ -13,9 +13,6 @@
 import api.account as api
 from page.login import LOGIN_PAGE, LoginPage
 
-
-
-
 def test_login_customer(page, test_customer_fix):
     response = api.Account(test_customer_fix).create()
     assert response['responseCode'] == api.CREATE_ACCOUNT_SUCCESS_RESPONSE_CODE
