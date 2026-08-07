@@ -77,6 +77,7 @@ All the code of the tests is written by me. I used AI (Claude Sonnet 5) as a 'me
 ## Difficulties
 * The correct import of the modules throughout the project
 * Preventing circular imports with the POM model
+* Stability of the GitHub-actions run
 
 ## Quirks of https://automationexercise.com/
 It is a mock website, but I could not ignore these issues

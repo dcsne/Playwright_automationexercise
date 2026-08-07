@@ -1,7 +1,9 @@
 from datetime import datetime
 from requests import request, Response, JSONDecodeError
+from playwright.sync_api import Page
 
-def assert_expected_page(page, url, title):
+def assert_expected_page(page: Page, url: str, title: str):
+    page.wait_for_load_state('domcontentloaded')
     assert page.url == url 
     assert page.title() == title
 
