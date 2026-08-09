@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from page.login import LoginPage
     from page.delete_account import AccountDeleted
+    from page.contact import ContactUsPage
 
 
 LANDING_PAGE = 'https://automationexercise.com/'
@@ -18,6 +19,7 @@ class Homepage:
         self.sign_up = self.page.get_by_role('link', name='Signup / Login')        
         self.delete_account = self.page.get_by_role('link', name='Delete Account')
         self.logout = self.page.get_by_role('link', name='Logout')
+        self.contact_lnk = self.page.get_by_role('link', name='Contact us')
         
     def locate_logged_in_as(self, name: str) -> Locator:
         logged_in_as_name = f'Logged in as {name}'
@@ -27,6 +29,11 @@ class Homepage:
         from page.login import LoginPage
         self.sign_up.click()
         return LoginPage(self.page)
+
+    def go_to_contact_page(self) -> 'ContactUsPage':
+        from page.contact import ContactUsPage
+        self.contact_lnk.click()
+        return ContactUsPage(self.page)
     
     def delete_user_account(self) -> 'AccountDeleted':
         from page.delete_account import AccountDeleted
