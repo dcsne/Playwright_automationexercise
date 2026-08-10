@@ -1,6 +1,7 @@
 from helper import assert_expected_page
 from typing import TYPE_CHECKING
-from playwright.sync_api import Page
+from playwright.sync_api import Page, Locator
+from time import sleep
 
 CONTACT_US_URL = 'https://automationexercise.com/contact_us'
 CONTACT_US_TITLE = 'Automation Exercise - Contact Us' 
@@ -21,11 +22,17 @@ class ContactUsPage:
         self.upload_file = page.locator('input[name="upload_file"]')
         self.submit_btn = page.locator('[data-qa="submit-button"]')
         self.success_msg = page.locator('.status.alert.alert-success')
-        self.success_home_btn = page.locator('.btn.btn-success') #page.get_by_role('button', name='Home')
+        self.success_home_btn = page.locator('.btn.btn-success')
+ 
+        #self.close_banner_btn = page.frame_locator('iframe[name^="aswift_"]').get_by_role('button', name='Close Ad')
 
     def go_to_homepage(self) -> 'Homepage':
         from page.home import Homepage
-        self.success_home_btn.click()     
+        #self.page.pause()
+        
+        self.success_home_btn.click()
+        self.close_banner()
+
         return Homepage(self.page)
 
     def submit_form(self) -> None:
@@ -49,3 +56,22 @@ class ContactUsPage:
     def assert_success_msg(self) -> None:
         self.success_msg.wait_for(state='visible')
         assert self.success_msg.is_visible()
+
+    def get_aswift_locators(self) -> list[Locator]:
+        """In some cases an overlay banner is shown. This method create a list with locators of multiple iFrames."""
+        aswift = []
+        nr_aswift_frames = self.page.locator('iframe[name^="aswift_"]').count()
+        for i in range(nr_aswift_frames):
+            aswift.append(self.page.frame_locator('iframe[name^="aswift_"]').nth(i).get_by_role('button', name='Close Ad'))
+        return aswift
+
+    def close_banner(self) -> None:
+        """Checks if a banner is shown and will try to close it"""
+        aswift = self.get_aswift_locators()
+        for banner in aswift:
+            if banner.is_visible():
+                banner.click()
+                banner.wait_for(state="hidden")
+                assert not banner.is_visible()
+                return None
+
