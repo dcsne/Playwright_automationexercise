@@ -69,6 +69,7 @@ def test_delete_account_invalid_password(test_customer_fix):
         assert response['responseCode'] == api.DELETE_ACCOUNT_NOT_FOUND_RESPONSE_CODE
         assert response['message'] == api.DELETE_ACCOUNT_NOT_FOUND_MSG
     finally:
+        sleep(1)
         if correct_password:
             customer.tp_customer['password'] = correct_password
         response = customer.delete()
