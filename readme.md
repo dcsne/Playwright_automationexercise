@@ -58,7 +58,7 @@ pytest
 ```
 
 ## Design decisions
-My first priority is robustness. I want a stable test suite. The most stable UI test is a small UI test, so I use API calls as much as possible. For test coverage (e.g. happy flow via UI, edge cases via API) but also to prepare and tear down tests. To illustrate: we need a UI test to create a user. However, for all the other tests that need a new user, we don't rely on this fixture but create the user with the createUser API.
+My first priority is robustness (see also Stability of the GitHub-actions run). I want a stable test suite. The most stable UI test is a small UI test, so I use API calls as much as possible. For test coverage (e.g. happy flow via UI, edge cases via API) but also to prepare and tear down tests. To illustrate: we need a UI test to create a user. However, for all the other tests that need a new user, we don't rely on this fixture but create the user with the createUser API.
 
 The second priority is maintainability. I use the Page Object Model (POM) structure to keep the navigation logic and assertion logic on one page. A change on a webpage will only affect one POM. I also added type notations to make clear what objects are passed. Especially helpful with the many POM objects.
 
@@ -73,11 +73,32 @@ All the code of the tests is written by me. I used AI (Claude Sonnet 5) as a 'me
 * Add an env file with all the environment data
 * Add reporting to the CI/CD pipeline
 * Run the regression set on every pull request
+* add screenshots at failing
 
-## Difficulties
+## Difficulties 
 * The correct import of the modules throughout the project
 * Preventing circular imports with the POM model
-* Stability of the GitHub-actions run
+* Achieving stable runs in CI (see below)
+
+### Stability of the GitHub Actions run
+One of the main goals is robustness. The script is designed with that in mind. Unfortunately, that doesn't translate automatically into stable runs via GitHub Actions. The main reason is that automationexercise.com is an external website and I have no control over how it runs. It is, however, a good learning opportunity to make the script more stable.
+
+The script itself ran OK locally every time. I know - not the response testers want to hear, but it shows that the underlying logic is correct, and points to environment/timing differences in CI rather than a logic bug.
+
+**Cloudflare bot-prevention (IN PROGRESS)**
+Caused the API tests to fail intermittently. Triggered by multiple calls to the same API in quick succession, e.g. two delete calls back to back. Tackled three ways:
+- Add a short delay before a retry
+- Retry once more with a longer pause
+- If it still fails, ignore the error (it's part of cleanup, not code under test)
+
+**Elements asserted before fully loaded (IN PROGRESS)**
+During UI tests, elements were sometimes asserted before they'd fully loaded. Being addressed by building tests more defensively, with an explicit `wait_for(state='visible')` on the element before asserting.
+
+**Overlay ad banner (FIXED)**
+An ad banner sometimes appeared after clicking a link, intercepting the click and causing the following assertion to fail since navigation never happened. The page could contain multiple ad iframes. Fixed by building a method to identify all matching iframes, check which one is actually visible, and click its close button.
+
+**External issues (WON'T FIX)**
+Some failures are because of issues with the external site. This is outsite my control. 
 
 ## Quirks of https://automationexercise.com/
 It is a mock website, but I could not ignore these issues
