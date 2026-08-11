@@ -44,7 +44,9 @@ def test_verify_user_invalid(test_customer_fix):
     finally:
         if correct_email:
             customer.tp_customer['email'] = correct_email
-        api.Account(test_customer_fix).delete_safe()
+        response = api.Account(test_customer_fix).delete_safe()
+        if response is None:
+            print('Failed to delete the account Possible bot-check page.')
 
 def test_delete_account(test_customer_fix):
     customer = api.Account(test_customer_fix)
@@ -71,6 +73,8 @@ def test_delete_account_invalid_password(test_customer_fix):
         if correct_password:
             customer.tp_customer['password'] = correct_password
         response = customer.delete_safe()
+        if response is None:
+            print('Failed to delete the account Possible bot-check page.')
 
         
 

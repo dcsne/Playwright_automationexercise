@@ -81,14 +81,14 @@ class Account():
         """Cleaning up the test accounts hit sometimes a bot-prevention page. This method will try twice with 
         increased sleep time. When it still fails, it returns None, so the test will not be affected."""
         wait_time = 1
-        attempt = 0
-        while attempt < 2:
-            attempt += 1
+        attempt = 1
+        while attempt <= 2:
             try:
                 sleep(wait_time)
                 response = self.delete()
             except requests.JSONDecodeError:
                 wait_time = 20
+                attempt += 1
                 continue
             return response
         return None
