@@ -42,10 +42,9 @@ def test_verify_user_invalid(test_customer_fix):
         assert response['responseCode'] == api.VERIFY_ACCOUNT_BAD_REQUEST_CODE
         assert response['message'] == api.VERIFY_ACCOUNT_BAD_REQUEST_MSG
     finally:
-        sleep(1)
         if correct_email:
             customer.tp_customer['email'] = correct_email
-        api.Account(test_customer_fix).delete()
+        api.Account(test_customer_fix).delete_safe()
 
 def test_delete_account(test_customer_fix):
     customer = api.Account(test_customer_fix)
@@ -69,10 +68,9 @@ def test_delete_account_invalid_password(test_customer_fix):
         assert response['responseCode'] == api.DELETE_ACCOUNT_NOT_FOUND_RESPONSE_CODE
         assert response['message'] == api.DELETE_ACCOUNT_NOT_FOUND_MSG
     finally:
-        sleep(1)
         if correct_password:
             customer.tp_customer['password'] = correct_password
-        response = customer.delete()
+        response = customer.delete_safe()
 
         
 

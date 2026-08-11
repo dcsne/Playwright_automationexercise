@@ -1,6 +1,7 @@
 import requests
 from helper import convert_datetime, safe_json_parser
 from copy import copy
+from time import sleep
 
 CREATE_ACCOUNT_URL = 'https://automationexercise.com/api/createAccount'
 CREATE_ACCOUNT_SUCCESS_RESPONSE_CODE = 201
@@ -73,34 +74,32 @@ class Account():
                 'email': self.tp_customer['email'],
                 'password': self.tp_customer['password'],
             }
-        )
-        
+        )        
         return safe_json_parser(response)
+
+    def delete_safe(self) -> dict | None:
+        """Cleaning up the test accounts hit sometimes a bot-prevention page. This method will try twice with 
+        increased sleep time. When it still fails, it returns None, so the test will not be affected."""
+        wait_time = 1
+        attempt = 0
+        while attempt < 2:
+            attempt += 1
+            try:
+                sleep(wait_time)
+                response = self.delete()
+            except requests.JSONDecodeError:
+                wait_time = 20
+                continue
+            return response
+        return None
+
+
 
 
 
 
 if __name__ == "__main__":
-    from tests.data.customers import tp_random_email
-
-    tp_customer = tp_random_email()
-    try:
-        obj = Account(tp_customer)
-        
-        result = obj.create()
-        print(result)
-        result = obj.verify()
-        print(result)
-
-
-
-        
-    finally:
-        result = obj.delete()
-        print(result)
-
-
-    #obj.assert_response(result, 200, 'Account deleted!')
+    pass
 
 
     
