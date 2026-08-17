@@ -73,7 +73,7 @@ All the code of the tests is written by me. I used AI (Claude Sonnet 5) as a 'me
 * Add an env file with all the environment data
 * Add reporting to the CI/CD pipeline
 * Run the regression set on every pull request
-* add screenshots at failing
+* --add screenshots at failing-- (DONE)
 
 ## Difficulties 
 * The correct import of the modules throughout the project
