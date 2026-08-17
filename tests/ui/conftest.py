@@ -31,3 +31,16 @@ def create_account_fix(sign_up_page_fix, test_customer_fix) -> Homepage:
     sign_up_page_fix.fill(test_customer_fix)
     account_created_page = sign_up_page_fix.confirm()
     return account_created_page.go_to_homepage()  
+
+
+@pytest.hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    rep = outcome.get_result()
+    setattr(item, f"rep_{rep.when}", rep)
+
+@pytest.fixture(autouse=True)
+def screenshot_on_failure(request, page):
+    yield
+    if request.node.rep_call.failed:
+        page.screenshot(path=f'failure_screenshots/{request.node.name}.png')

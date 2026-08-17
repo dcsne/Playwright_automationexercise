@@ -36,6 +36,7 @@ def test_contact_form_with_file(page, test_customer_fix):
     contact_page.assert_page()
     contact_page.fill_contact_form(test_customer_fix['name'], test_customer_fix['email'], SUBJECT, MESSAGE)
     contact_page.select_file('tests/data/photo.jpg') 
+    
     contact_page.submit_form()
     contact_page.assert_success_msg()
     homepage = contact_page.go_to_homepage()

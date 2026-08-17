@@ -34,6 +34,7 @@ def test_delete_account(create_login_user_fix):
     create_login_user_fix.assert_page
     create_login_user_fix.assert_delete_logout_is_visible
     delete_account_page = create_login_user_fix.delete_user_account()
+    assert False #i let the test fail to test the screenshot fucntion
     delete_account_page.assert_page()
 
     

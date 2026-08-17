@@ -24,3 +24,10 @@ jobs:
         run:  pytest tests/api -s
       - name: Run pytest ui set
         run: pytest tests/ui
+      - name: Upload screen-shots failed test
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots
+          path: failure_screenshots/
+          if-no-files-found: ignore
