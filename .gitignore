@@ -1,1 +1,3 @@
 *.pyc
+/failure_screenshots
+/tests/ui/failure_screenshots

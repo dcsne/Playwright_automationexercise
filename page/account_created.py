@@ -1,4 +1,4 @@
-from helper import assert_expected_page
+from helper import assert_expected_page, close_banner
 from playwright.sync_api import Page
 from typing import TYPE_CHECKING
 
@@ -18,6 +18,7 @@ class AccountCreated:
     def go_to_homepage(self) -> 'Homepage':
         from page.home import Homepage
         self.continue_button.click()
+        close_banner(self.page)
         return Homepage(self.page)
 
     def assert_page(self) -> None:

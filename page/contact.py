@@ -1,4 +1,4 @@
-from helper import assert_expected_page
+from helper import assert_expected_page, close_banner
 from typing import TYPE_CHECKING
 from playwright.sync_api import Page, Locator
 from time import sleep
@@ -31,7 +31,7 @@ class ContactUsPage:
         #self.page.pause()
         
         self.success_home_btn.click()
-        self.close_banner()
+        close_banner(self.page)
 
         return Homepage(self.page)
 
